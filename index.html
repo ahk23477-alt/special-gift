@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Special Surprise For You 💖</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; }
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #ffdde1 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      overflow-x: hidden;
+      color: #4a1c40;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      width: 100%;
+      max-width: 440px;
+      border-radius: 24px;
+      padding: 28px 22px;
+      box-shadow: 0 18px 40px rgba(214, 51, 108, 0.22);
+      text-align: center;
+      position: relative;
+      z-index: 2;
+      animation: popIn 0.5s ease;
+    }
+    @keyframes popIn {
+      from { transform: scale(0.9); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    .screen { display: none; }
+    .screen.active { display: block; }
+    h1 { font-size: 1.55rem; color: #d6336c; margin-bottom: 10px; }
+    p { font-size: 1rem; line-height: 1.6; margin-bottom: 18px; color: #5c2b48; }
+    .emoji-big { font-size: 3.6rem; margin-bottom: 12px; display: inline-block; animation: bounce 1.6s infinite; }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    .btn {
+      background: linear-gradient(45deg, #ff4b7d, #ff758c);
+      color: #fff;
+      border: none;
+      padding: 13px 24px;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(255, 75, 125, 0.35);
+      transition: transform 0.2s, box-shadow 0.2s;
+      margin: 6px;
+    }
+    .btn:active { transform: scale(0.95); }
+    .btn-secondary {
+      background: #ffe3ec;
+      color: #d6336c;
+      box-shadow: none;
+    }
+    .btn-area {
+      position: relative;
+      height: 110px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+    }
+    #runBtn {
+      position: relative;
+      background: #adb5bd;
+      box-shadow: none;
+      transition: all 0.15s ease;
+    }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .menu-item {
+      background: #fff0f6;
+      border: 2px solid #ffdeeb;
+      border-radius: 18px;
+      padding: 18px 10px;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.2s;
+    }
+    .menu-item:hover { transform: translateY(-3px); background: #ffdeeb; }
+    .menu-item span { font-size: 2rem; display: block; margin-bottom: 6px; }
+    .menu-item strong { font-size: 0.95rem; color: #c2255c; }
+    .letter-box {
+      background: #fff9db;
+      border: 2px dashed #fcc419;
+      border-radius: 16px;
+      padding: 18px;
+      text-align: left;
+      font-size: 0.98rem;
+      line-height: 1.75;
+      margin-bottom: 16px;
+    }
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .photo-grid img {
+      width: 100%;
+      height: 135px;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 3px solid #ffc9c9;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .photo-grid img:hover { transform: scale(1.04); }
+    .quiz-opt {
+      display: block;
+      width: 100%;
+      background: #fff0f6;
+      border: 1.5px solid #faa2c1;
+      color: #a61e4d;
+      padding: 12px;
+      border-radius: 14px;
+      margin-bottom: 10px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .quiz-opt:hover { background: #ffdeeb; }
+    .wheel-box {
+      background: #fff0f6;
+      border: 3px solid #ff758c;
+      border-radius: 20px;
+      padding: 22px;
+      margin: 14px 0;
+      font-size: 1.25rem;
+      font-weight: bold;
+      color: #d6336c;
+      min-height: 84px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .music-bar {
+      margin-top: 14px;
+      font-size: 0.85rem;
+      color: #862e9c;
+    }
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.75);
+      justify-content: center;
+      align-items: center;
+      z-index: 10;
+      padding: 20px;
+    }
+    .modal img {
+      max-width: 100%;
+      max-height: 82vh;
+      border-radius: 18px;
+      border: 4px solid #fff;
+    }
+    canvas#confetti {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="confetti"></canvas>
+  <audio id="bgMusic" src="music.mp3" loop></audio>
+
+  <div class="card">
+    <!-- SCREEN 1: FUN TRAP -->
+    <div class="screen active" id="screen-intro">
+      <div class="emoji-big">🎁</div>
+      <h1>သတိပေးချက်! 🚨</h1>
+      <p>ဒီလင့်ခ်ကို ဖွင့်လိုက်တာနဲ့ <strong>ကမ္ဘာ့အချစ်ခံရဆုံး ကောင်မလေး</strong> စာရင်းထဲ အလိုအလျောက် ဝင်သွားပါမယ်။ လက်ခံပါသလား?</p>
+      <div class="btn-area" id="btnArea">
+        <button class="btn" onclick="acceptSurprise()">လက်ခံတယ် 💖</button>
+        <button class="btn" id="runBtn" onmouseover="dodgeBtn()" onclick="dodgeBtn()">လက်မခံဘူး 😝</button>
+      </div>
+      <p id="teaseText" style="font-size:0.9rem; color:#d6336c; min-height:24px;"></p>
+    </div>
+
+    <!-- SCREEN 2: MAIN MENU -->
+    <div class="screen" id="screen-menu">
+      <div class="emoji-big">🥳</div>
+      <h1>Yay! ဖမ်းမိပြီ 🥰</h1>
+      <p>မင်းအတွက် သီးသန့်ပြင်ဆင်ထားတဲ့ Surprise လေးတွေ ဖွင့်ကြည့်ပါဦး —</p>
+      <div class="menu-grid">
+        <div class="menu-item" onclick="goScreen('screen-letter')">
+          <span>💌</span>
+          <strong>ရင်ထဲက စာလေး</strong>
+        </div>
+        <div class="menu-item" onclick="goScreen('screen-photos')">
+          <span>📸</span>
+          <strong>Our Memories</strong>
+        </div>
+        <div class="menu-item" onclick="goScreen('screen-quiz')">
+          <span>😜</span>
+          <strong>စနောက်မေးခွန်း</strong>
+        </div>
+        <div class="menu-item" onclick="goScreen('screen-wheel')">
+          <span>🎡</span>
+          <strong>Date ကံစမ်းမဲ</strong>
+        </div>
+      </div>
+      <div class="music-bar">
+        <button class="btn btn-secondary" style="padding:8px 16px; font-size:0.85rem;" onclick="toggleMusic()">🎵 သီချင်း ဖွင့် / ပိတ်</button>
+      </div>
+    </div>
+
+    <!-- SCREEN 3: LOVE LETTER -->
+    <div class="screen" id="screen-letter">
+      <h1>To : သီရိနိုင် 💗</h1>
+      <div class="letter-box">
+        ဟေး... ဒီစာလေးကို ဖတ်နေချိန်မှာ ပြုံးနေမယ်လို့ မျှော်လင့်ပါတယ် 😊<br><br>
+        နေ့တိုင်း မင်းရဲ့ ရယ်မောသံလေးတွေကို မြင်နေရတာ ကိုယ့်အတွက် အပျော်ဆုံး အရာပါပဲ။ စိတ်ကောက်တတ်ပေမဲ့ အရမ်းချစ်ဖို့ကောင်းတဲ့ မင်းကို အမြဲတမ်း ပျော်ရွှင်အောင် ထားချင်ပါတယ်။<br><br>
+        <strong>From : ညီထက်စံ ❤️</strong>
+      </div>
+      <button class="btn btn-secondary" onclick="goScreen('screen-menu')">⬅️ နောက်သို့</button>
+    </div>
+
+    <!-- SCREEN 4: PHOTO GALLERY -->
+    <div class="screen" id="screen-photos">
+      <h1>Our Memories 🖼️</h1>
+      <p style="font-size:0.88rem;">ပုံလေးတွေကို နှိပ်ပြီး အကြီးချဲ့ကြည့်လို့ရတယ်နော်</p>
+      <div class="photo-grid">
+        <img src="1.jpg" alt="Memory 1" onclick="zoomPhoto(this.src)">
+        <img src="2.jpg" alt="Memory 2" onclick="zoomPhoto(this.src)">
+        <img src="3.jpg" alt="Memory 3" onclick="zoomPhoto(this.src)">
+        
+      </div>
+      <button class="btn btn-secondary" onclick="goScreen('screen-menu')">⬅️ နောက်သို့</button>
+    </div>
+
+    <!-- SCREEN 5: FUN QUIZ -->
+    <div class="screen" id="screen-quiz">
+      <h1>စနောက်မေးခွန်း 😜</h1>
+      <p id="quizQ">မေးခွန်း (၁) — နှစ်ယောက်ထဲမှာ ဘယ်သူက ပိုစိတ်ကောက်တတ်လဲ?</p>
+      <div id="quizOptions">
+        <button class="quiz-opt" onclick="answerQuiz(1, 'A')">A. မင်း (အမြဲတမ်း ချော့ရတယ် 😂)</button>
+        <button class="quiz-opt" onclick="answerQuiz(1, 'B')">B. ကိုယ် (မဟုတ်ဘူးနော် 😝)</button>
+      </div>
+      <p id="quizResult" style="font-weight:bold; color:#d6336c;"></p>
+      <button class="btn btn-secondary" onclick="goScreen('screen-menu')">⬅️ နောက်သို့</button>
+    </div>
+
+    <!-- SCREEN 6: SPIN DATE WHEEL -->
+    <div class="screen" id="screen-wheel">
+      <h1>Date ကံစမ်းမဲ 🎡</h1>
+      <p>နောက်တစ်ခါ တွေ့ရင် ဘာလုပ်ကြမလဲ လှည့်ကြည့်ရအောင်!</p>
+      <div class="wheel-box" id="wheelDisplay">ခလုတ်နှိပ်ပြီး လှည့်ပါ ✨</div>
+      <button class="btn" onclick="spinWheel()">လှည့်မယ် 🎲</button>
+      <br>
+      <button class="btn btn-secondary" onclick="goScreen('screen-menu')">⬅️ နောက်သို့</button>
+    </div>
+  </div>
+
+  <!-- PHOTO ZOOM MODAL -->
+  <div class="modal" id="photoModal" onclick="this.style.display='none'">
+    <img id="modalImg" src="" alt="Zoomed Photo">
+  </div>
+
+  <script>
+    const teaseMessages = [
+      "ဟာ... မမိဘူးနော် 😝",
+      "နှိပ်လို့မရဘူး ဟိုဘက်ခလုတ်ပဲ နှိပ်ပါ 🥰",
+      "ပြေးပြီ ပြေးပြီ 🏃‍♂️💨",
+      "လက်လျှော့လိုက်တော့ လက်ခံတယ်ပဲ နှိပ်လိုက် 💖",
+      "ဟားဟား ဒီခလုတ်က အလှထားတာ 😂"
+    ];
+    let teaseIdx = 0;
+
+    function dodgeBtn() {
+      const btn = document.getElementById('runBtn');
+      const x = Math.floor(Math.random() * 180) - 90;
+      const y = Math.floor(Math.random() * 120) - 60;
+      btn.style.transform = `translate(${x}px, ${y}px)`;
+      document.getElementById('teaseText').innerText = teaseMessages[teaseIdx % teaseMessages.length];
+      teaseIdx++;
+    }
+
+    function acceptSurprise() {
+      startConfetti();
+      const music = document.getElementById('bgMusic');
+      music.play().catch(() => {});
+      goScreen('screen-menu');
+    }
+
+    function goScreen(id) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+    }
+
+    function toggleMusic() {
+      const music = document.getElementById('bgMusic');
+      if (music.paused) music.play();
+      else music.pause();
+    }
+
+    function zoomPhoto(src) {
+      document.getElementById('modalImg').src = src;
+      document.getElementById('photoModal').style.display = 'flex';
+    }
+
+    function answerQuiz(step, choice) {
+      const qEl = document.getElementById('quizQ');
+      const optEl = document.getElementById('quizOptions');
+      const resEl = document.getElementById('quizResult');
+
+      if (step === 1) {
+        resEl.innerText = choice === 'A'
+          ? "မှန်လိုက်တာ! စိတ်ကောက်ရင်လည်း ချစ်ဖို့ကောင်းပါတယ် 🥰"
+          : "မလိမ်နဲ့နော် ကိုယ်အမြဲ ချော့နေရတာ 😝";
+        setTimeout(() => {
+          resEl.innerText = "";
+          qEl.innerText = "မေးခွန်း (၂) — ဒီလင့်ခ်လေးကို ကြည့်ပြီး ဘယ်လိုခံစားရလဲ?";
+          optEl.innerHTML = `
+            <button class="quiz-opt" onclick="answerQuiz(2, 'A')">A. အရမ်းပျော်ပြီး ပြုံးမိတယ် 💖</button>
+            <button class="quiz-opt" onclick="answerQuiz(2, 'B')">B. မုန့်ဝယ်ကျွေးရမယ် 🧋</button>
+          `;
+        }, 1600);
+      } else {
+        resEl.innerText = choice === 'A'
+          ? "မင်းပြုံးရင် ကိုယ်အပျော်ဆုံးပဲ ❤️"
+          : "ရတယ်လေ! ကြိုက်တာစား ကိုယ်ဝယ်ကျွေးမယ် 🍔🧋";
+        optEl.innerHTML = `<button class="btn" onclick="resetQuiz()">ထပ်ဖြေမယ် 🔄</button>`;
+      }
+    }
+
+    function resetQuiz() {
+      document.getElementById('quizResult').innerText = "";
+      document.getElementById('quizQ').innerText = "မေးခွန်း (၁) — နှစ်ယောက်ထဲမှာ ဘယ်သူက ပိုစိတ်ကောက်တတ်လဲ?";
+      document.getElementById('quizOptions').innerHTML = `
+        <button class="quiz-opt" onclick="answerQuiz(1, 'A')">A. မင်း (အမြဲတမ်း ချော့ရတယ် 😂)</button>
+        <button class="quiz-opt" onclick="answerQuiz(1, 'B')">B. ကိုယ် (မဟုတ်ဘူးနော် 😝)</button>
+      `;
+    }
+
+    const dateIdeas = [
+      "မုန့်အတူတူ သွားစားမယ် 🍜",
+      "Bubble Tea သောက်ပြီး လမ်းလျှောက်မယ် 🧋",
+      "ရုပ်ရှင် အတူတူ ကြည့်မယ် 🎬",
+      "ဓာတ်ပုံလှလှလေးတွေ ရိုက်ပေးမယ် 📸",
+      "မင်းစားချင်တာ အကုန်ဝယ်ကျွေးမယ် 🍰",
+      "ကော်ဖီဆိုင်လှလှလေး ထိုင်မယ် ☕"
+    ];
+
+    function spinWheel() {
+      const box = document.getElementById('wheelDisplay');
+      let count = 0;
+      const timer = setInterval(() => {
+        box.innerText = dateIdeas[Math.floor(Math.random() * dateIdeas.length)];
+        count++;
+        if (count > 18) {
+          clearInterval(timer);
+          startConfetti();
+        }
+      }, 80);
+    }
+
+    function startConfetti() {
+      const canvas = document.getElementById('confetti');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ['#ff4b7d', '#fcc419', '#ff8787', '#be4bdb', '#4dabf7'];
+      const pieces = Array.from({ length: 70 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height - canvas.height,
+        r: Math.random() * 6 + 4,
+        c: colors[Math.floor(Math.random() * colors.length)],
+        s: Math.random() * 3 + 2
+      }));
+      let frame = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          ctx.fillStyle = p.c;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+          p.y += p.s;
+          if (p.y > canvas.height) p.y = -10;
+        });
+        frame++;
+        if (frame < 160) requestAnimationFrame(draw);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      draw();
+    }
+  </script>
+</body>
+</html>
